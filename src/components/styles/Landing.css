@@ -1,0 +1,430 @@
+/* Mobile Photo - hidden by default, shown only on mobile */
+.mobile-photo {
+  display: none;
+}
+
+/* Ambient Sky Blue Porsche Lighting */
+.landing-circle1 {
+  top: 0%;
+  left: 0%;
+  z-index: 15;
+  position: fixed;
+  width: 320px;
+  height: 320px;
+  background-color: #38bdf8;
+  box-shadow: inset -50px 40px 60px rgba(14, 165, 233, 0.5);
+  filter: blur(75px);
+  border-radius: 50%;
+  opacity: 0.35;
+  animation: loadingCircle 8s linear infinite;
+  pointer-events: none;
+}
+
+.landing-circle2 {
+  top: 50%;
+  right: 0%;
+  transform: translate(calc(100% - 2px), -50%);
+  z-index: 9;
+  position: fixed;
+  display: none;
+  width: 320px;
+  height: 320px;
+  background-color: #0284c7;
+  box-shadow: inset -50px 40px 60px rgba(56, 189, 248, 0.4);
+  filter: blur(70px);
+  border-radius: 50%;
+  opacity: 0.35;
+  animation: loadingCircle2 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes loadingCircle {
+  0% {
+    transform: translate(-95%, -75%) rotateZ(0deg);
+  }
+  100% {
+    transform: translate(-95%, -75%) rotateZ(360deg);
+  }
+}
+
+@keyframes loadingCircle2 {
+  0% {
+    transform: translate(calc(100% - 2px), -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(calc(100% - 2px), -50%) rotate(360deg);
+  }
+}
+
+.nav-fade {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 120px;
+  background-image: linear-gradient(0deg, transparent, #000000 85%);
+  pointer-events: none;
+  z-index: 12;
+  opacity: 0;
+  left: 0;
+}
+
+.landing-section {
+  width: 100%;
+  max-width: var(--cMaxWidth);
+  margin: auto;
+  position: relative;
+  height: var(--vh);
+  background-color: transparent;
+}
+
+.landing-container {
+  width: var(--cWidth);
+  margin: auto;
+  height: 100%;
+  position: relative;
+  max-width: var(--cMaxWidth);
+}
+
+/* 3D Character Styling & Lighting */
+.character-rim {
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  z-index: 1;
+  background-color: #38bdf8;
+  box-shadow: inset 60px 40px 90px 0px rgba(14, 165, 233, 0.6);
+  filter: blur(60px);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 100%) scale(1.4);
+  opacity: 0;
+}
+
+.character-loaded .character-rim {
+  animation: backlight 3s forwards;
+  animation-delay: 0.3s;
+  opacity: 0;
+}
+
+@keyframes backlight {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 40%) scale(1);
+  }
+  100% {
+    opacity: 0.45;
+    transform: translate(-50%, 25%) scale(1.3);
+  }
+}
+
+.character-model {
+  height: 80vh;
+  position: absolute;
+  max-width: 1920px;
+  max-height: 1080px;
+  transform: translateX(-50%);
+  width: 100%;
+  left: 50%;
+  z-index: 0;
+  bottom: 50px;
+  pointer-events: inherit;
+}
+
+.character-model canvas {
+  position: relative;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.character-hover {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+/* Hero Typography: Porsche 918 Spyder Inspired */
+.landing-intro {
+  position: absolute;
+  z-index: 9;
+  top: 40%;
+  left: auto;
+  right: 68%;
+  transform: translate(0%, -50%);
+}
+
+.hero-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.status-ping-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--emeraldAccent);
+  box-shadow: 0 0 10px var(--emeraldAccent);
+  display: inline-block;
+  animation: pingGreen 1.8s infinite cubic-bezier(0, 0, 0.2, 1);
+}
+
+@keyframes pingGreen {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.5;
+  }
+}
+
+.status-ping-text {
+  font-family: var(--fontMono);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--emeraldAccent);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.landing-intro h1 {
+  margin: 0;
+  letter-spacing: -0.04em;
+  font-size: 56px;
+  line-height: 0.92;
+  font-weight: 900;
+  font-family: "Mulish", sans-serif;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.hero-name-gradient {
+  background: linear-gradient(135deg, #38bdf8 0%, #ffffff 55%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-tagline-text {
+  font-family: "Mulish", sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #a1a1aa;
+  max-width: 380px;
+  margin-top: 14px;
+  margin-bottom: 0;
+}
+
+/* Subtitle Block */
+.landing-info {
+  position: absolute;
+  bottom: auto;
+  top: 50%;
+  z-index: 9;
+  text-align: left;
+  transform: translate(0%, -50%);
+  right: auto;
+  left: 68%;
+}
+
+.landing-category-tag {
+  font-family: var(--fontMono);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: #38bdf8;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.landing-info h2 {
+  margin: 0;
+  font-family: "Mulish", sans-serif;
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1.1;
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.landing-h2-1 {
+  color: #38bdf8;
+  font-weight: 900;
+  text-shadow: 0 0 25px rgba(56, 189, 248, 0.35);
+}
+
+.landing-h2-info {
+  color: #f4f4f5;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* Hero Bottom Telemetry Bar — Inspired by Porsche Quick Specs */
+.hero-telemetry-bar {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: rgba(10, 10, 14, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 10px 18px;
+  z-index: 10;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.telemetry-item {
+  padding: 0 16px;
+}
+
+.telemetry-item:first-child {
+  padding-left: 0;
+}
+
+.telemetry-item.border-l {
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.telemetry-val {
+  font-family: var(--fontMono);
+  font-weight: 800;
+  font-size: 17px;
+  color: #ffffff;
+  display: block;
+  line-height: 1.2;
+}
+
+.telemetry-lbl {
+  font-family: var(--fontMono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: #a1a1aa;
+  text-transform: uppercase;
+  display: block;
+  margin-top: 2px;
+}
+
+/* Responsive Media Queries */
+@media screen and (min-width: 500px) {
+  .landing-circle2 {
+    display: block;
+  }
+}
+
+@media screen and (min-width: 1025px) {
+  .character-model {
+    height: 100vh;
+    bottom: 0;
+    z-index: 11;
+    position: fixed;
+  }
+}
+
+@media screen and (min-width: 1600px) {
+  .landing-intro h1 {
+    font-size: 72px;
+  }
+  .landing-info h2 {
+    font-size: 52px;
+  }
+  .hero-telemetry-bar {
+    bottom: 45px;
+    padding: 14px 24px;
+  }
+  .telemetry-val {
+    font-size: 20px;
+  }
+}
+
+/* Mobile Layout */
+@media only screen and (max-width: 1024px) {
+  .landing-intro {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    text-align: center;
+    padding-top: 70px;
+    margin-bottom: 20px;
+    z-index: 10;
+    width: 100% !important;
+  }
+
+  .landing-intro h1 {
+    font-size: 38px !important;
+    line-height: 1.05 !important;
+  }
+
+  .hero-tagline-text {
+    margin: 10px auto 0 auto;
+    font-size: 13px;
+    max-width: 320px;
+  }
+
+  .landing-info {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    text-align: center;
+    margin-top: 15px;
+    z-index: 10;
+    width: 100% !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .landing-info h2 {
+    font-size: 22px !important;
+    line-height: 1.3 !important;
+    justify-content: center;
+  }
+
+  .hero-telemetry-bar {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    margin: 24px auto 0 auto;
+    justify-content: center;
+    width: fit-content;
+  }
+
+  .mobile-photo {
+    display: block;
+    position: relative !important;
+    width: 100%;
+    max-width: 340px;
+    margin: 15px auto 0 auto;
+    z-index: 1;
+    -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .mobile-photo img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 35px rgba(56, 189, 248, 0.3));
+  }
+}

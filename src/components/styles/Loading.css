@@ -1,0 +1,234 @@
+/* ============================================================
+   CINEMATIC LOADING SCREEN — Porsche-inspired premium loader
+   ============================================================ */
+
+/* ---- Root screen ---- */
+.ldr-screen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000;
+  z-index: 999999999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: var(--fontMono, "JetBrains Mono", monospace);
+}
+
+/* ---- Ambient glow behind counter ---- */
+.ldr-ambient {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 300px;
+  background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.07) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---- Header bar ---- */
+.ldr-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 40px;
+  box-sizing: border-box;
+}
+
+.ldr-brand {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+}
+
+.ldr-year {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+}
+
+/* ---- Center content ---- */
+.ldr-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  text-align: center;
+  user-select: none;
+}
+
+/* ---- Status tag ---- */
+.ldr-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: rgba(56, 189, 248, 0.75);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  min-height: 16px;
+}
+
+.ldr-status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #38bdf8;
+  animation: ldr-pulse 1.5s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes ldr-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* ---- Giant percent counter ---- */
+.ldr-percent {
+  display: flex;
+  align-items: flex-start;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.ldr-percent-num {
+  font-family: "Mulish", sans-serif;
+  font-size: clamp(90px, 18vw, 180px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #ffffff;
+  /* Subtle gradient for depth */
+  background: linear-gradient(180deg, #ffffff 60%, rgba(255, 255, 255, 0.4) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: none;
+}
+
+.ldr-percent-sign {
+  font-family: "Mulish", sans-serif;
+  font-size: clamp(32px, 5vw, 60px);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 18px;
+  margin-left: 4px;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.4);
+  line-height: 1;
+}
+
+/* ---- WELCOME text (hidden until phase 2) ---- */
+.ldr-welcome {
+  display: none;
+  position: absolute;
+  font-family: "Mulish", sans-serif;
+  font-size: clamp(48px, 11vw, 130px);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(180deg, #ffffff 50%, rgba(255, 255, 255, 0.5) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0;
+  clip-path: inset(100% 0% 0% 0%);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ---- Bottom progress bar ---- */
+.ldr-bar-track {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  z-index: 10;
+}
+
+.ldr-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #34d399);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+  transition: width 0.15s ease-out;
+  max-width: 100%;
+}
+
+/* ---- Footer label ---- */
+.ldr-footer {
+  position: fixed;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 40px;
+  box-sizing: border-box;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.2);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media only screen and (max-width: 600px) {
+  .ldr-header {
+    padding: 20px 24px;
+  }
+  .ldr-footer {
+    padding: 0 24px;
+    font-size: 8px;
+    letter-spacing: 0.15em;
+  }
+  .ldr-brand {
+    font-size: 9px;
+  }
+  .ldr-year {
+    font-size: 9px;
+  }
+  .ldr-status {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+  }
+  .ldr-percent-sign {
+    margin-top: 10px;
+  }
+  .ldr-ambient {
+    width: 320px;
+    height: 200px;
+  }
+}
+
+@media only screen and (min-width: 1400px) {
+  .ldr-header {
+    padding: 36px 60px;
+  }
+  .ldr-footer {
+    padding: 0 60px;
+  }
+}
